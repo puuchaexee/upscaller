@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Upscaler | Enhance & Reveal Details</title>
+    <meta name="description" content="Transform low-resolution images into stunning high-quality visuals instantly using advanced AI technology.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+</head>
+<body class="dark-mode"> <!-- Default to dark mode for a premium feel -->
+
+    <!-- Background Elements for Glassmorphism Context -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <nav class="navbar glass-panel">
+        <div class="logo">
+             <i class="fa-solid fa-wand-magic-sparkles"></i> 
+             <span>VisionAI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it Works</a>
+            <a href="#pricing">Pricing</a>
+        </div>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+            <a href="#upload-section" class="btn btn-primary btn-sm">Try for Free</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge glass-badge">
+                    <span class="pulse-dot"></span> New: 8x Quality Mode now available
+                </div>
+                <h1 class="hero-title">Upscale Images with <span class="text-gradient">AI Precision</span></h1>
+                <p class="hero-subtitle">Breathe life into your low-resolution photos. Transform blurry images into stunning, high-definition masterpieces instantly, directly in your browser.</p>
+                <div class="hero-ctas">
+                    <a href="#upload-section" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
+                    </a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-lg">See How it Works</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-num">5M+</span><span class="stat-label">Images Enhanced</span></div>
+                    <div class="stat"><span class="stat-num">99%</span><span class="stat-label">Detail Recovery</span></div>
+                    <div class="stat"><span class="stat-num">&lt; 5s</span><span class="stat-label">Avg Processing Time</span></div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <!-- A decorative element showing the 'magic' -->
+                <div class="hero-image-wrapper glass-panel">
+                    <img src="https://images.unsplash.com/photo-1620121478247-ec786f9be423?auto=format&fit=crop&w=600&q=80" alt="Sample Abstract" class="demo-image" loading="lazy">
+                    <div class="scanner-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Upload Workspace Section -->
+        <section id="upload-section" class="workspace">
+            <div class="container">
+                <div class="workspace-grid">
+                    
+                    <!-- Upload Dropzone -->
+                    <div class="upload-panel glass-panel" id="drop-zone">
+                        <input type="file" id="file-input" accept="image/jpeg, image/png, image/webp" hidden>
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <i class="fa-regular fa-image"></i>
+                                <div class="upload-icon-overlay"><i class="fa-solid fa-plus"></i></div>
+                            </div>
+                            <h3>Drag & Drop your image</h3>
+                            <p>or click to browse from your computer</p>
+                            <span class="file-limits">Supports: JPG, PNG, WEBP (Max 10MB)</span>
+                        </div>
+                    </div>
+
+                    <!-- Settings Panel -->
+                    <div class="settings-panel glass-panel">
+                        <h3>Enhancement Settings</h3>
+                        
+                        <div class="setting-group">
+                            <label>Upscale Multiplier</label>
+                            <div class="multiplier-options" id="multiplier-options">
+                                <button class="multiplier-btn active" data-val="2">2x</button>
+                                <button class="multiplier-btn" data-val="4">4x</button>
+                                <button class="multiplier-btn" data-val="8">8x <i class="fa-solid fa-crown pro-icon"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group toggle-group">
+                            <div class="toggle-info">
+                                <label for="face-enhance">Face Recovery</label>
+                                <span>Restores details in blurry portraits</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="face-enhance" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-group toggle-group">
+                            <div class="toggle-info">
+                                <label for="bg-enhance">Background Enhancement</label>
+                                <span>Removes noise from landscapes</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="bg-enhance">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <button id="start-btn" class="btn btn-primary w-100" disabled>
+                            Start Enhancement <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Result / Comparison Section (Hidden by default) -->
+                <div id="result-view" class="result-view glass-panel hidden">
+                    <div class="result-header">
+                        <h3>Enhancement Complete</h3>
+                        <div class="result-actions">
+                            <button class="btn btn-secondary btn-sm" id="reset-btn"><i class="fa-solid fa-rotate-left"></i> Start Over</button>
+                            <a href="#" class="btn btn-primary btn-sm" id="download-btn" download="enhanced_image"><i class="fa-solid fa-download"></i> Download HD</a>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-container" id="comparison-slider">
+                        <img src="" alt="Original Image" id="img-original">
+                        
+                        <div class="comparison-overlay" id="comparison-overlay">
+                            <img src="" alt="Enhanced Image" id="img-enhanced">
+                        </div>
+                        
+                        <div class="slider-handle" id="slider-handle">
+                            <div class="slider-arrows">
+                                <i class="fa-solid fa-caret-left"></i>
+                                <i class="fa-solid fa-caret-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-stats">
+                        <div class="stat-box">
+                            <span class="lbl">Original</span>
+                            <span class="val" id="stat-orig-res">1920x1080 • 1.2MB</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right-long text-gradient"></i>
+                        <div class="stat-box">
+                            <span class="lbl">Enhanced</span>
+                            <span class="val" id="stat-enh-res">3840x2160 • 4.5MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processing State Overlay -->
+                <div id="processing-overlay" class="processing-overlay glass-panel hidden">
+                    <div class="spinner-container">
+                        <div class="circular-spinner"></div>
+                    </div>
+                    <h3 class="processing-text">AI is working its magic...</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-percentage" id="progress-percent">0%</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2 class="section-title">Why Choose <span class="text-gradient">VisionAI?</span></h2>
+            <div class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="icon-wrapper"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Advanced AI Models</h3>
+                    <p>Leveraging state-of-the-art ESRGAN algorithms for unmatched detail reconstruction and upscaling accuracy.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Lightning Fast</h3>
+                    <p>Optimized backend queues and accelerated processing mean you get your high-res images in seconds.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="icon-wrapper"><i class="fa-solid fa-lock"></i></div>
+                    <h3>Privacy First</h3>
+                    <p>All temporary files are strictly auto-deleted within 10 minutes. Your images remain completely private.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> 
+                    <span>VisionAI</span>
+               </div>
+               <p>Empowering creators with cutting-edge AI image enhancement globally.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-col">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">API</a>
+                </div>
+                <div class="link-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VisionAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/uploader.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/robot.js"></script>
+</body>
+</html>
